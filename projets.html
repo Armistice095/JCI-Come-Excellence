@@ -1,326 +1,141 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js');</script>
-  <title>Projets & Actions — JCI Comé Excellence</title>
-  <meta name="description" content="Découvrez les projets et actions de JCI Comé Excellence : reboisement, entrepreneuriat, éducation, santé et innovation au service de Comé, Bénin." />
-
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#14123A" />
-  <link rel="canonical" href="https://jcicomee.org/projets" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="JCI Comé Excellence" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:url" content="https://jcicomee.org/projets" />
-  <meta property="og:title" content="Projets &amp; Actions — JCI Comé Excellence" />
-  <meta property="og:description" content="Découvrez les projets et actions de JCI Comé Excellence : reboisement, entrepreneuriat, éducation, santé et innovation au service de Comé, Bénin." />
-  <meta property="og:image" content="https://jcicomee.org/assets/images/hero/hero-1.jpg" />
-  <meta property="og:image:width" content="1440" />
-  <meta property="og:image:height" content="960" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Projets &amp; Actions — JCI Comé Excellence" />
-  <meta name="twitter:description" content="Découvrez les projets et actions de JCI Comé Excellence : reboisement, entrepreneuriat, éducation, santé et innovation au service de Comé, Bénin." />
-  <meta name="twitter:image" content="https://jcicomee.org/assets/images/hero/hero-1.jpg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/output.css" />
-  <style>
-    /* Filtre actif */
-    .filter-btn.active {
-      background: #14123A;
-      color: #ffffff;
-      border-color: #14123A;
-    }
-    /* Carte projet : transition d'apparition */
-    .projet-card {
-      transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.25s ease;
-    }
-    .projet-card.hidden-card {
-      opacity: 0;
-      transform: scale(0.95);
-      pointer-events: none;
-      position: absolute;
-      visibility: hidden;
-    }
-    /* Modale */
-    #projet-modal {
-      transition: opacity 0.25s ease;
-    }
-    #projet-modal.modal-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #modal-panel {
-      transition: transform 0.3s cubic-bezier(.22,1,.36,1), opacity 0.3s ease;
-    }
-    #projet-modal.modal-hidden #modal-panel {
-      transform: translateY(32px);
-      opacity: 0;
-    }
-    /* Badge statut */
-    .badge-en-cours  { background:#E1FAF0; color:#0B6B42; }
-    .badge-termine   { background:#E8F0FE; color:#1E3A8A; }
-    .badge-planifie  { background:#FEF3E2; color:#92400E; }
-  </style>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos projets — JCI Comé Excellence</title>
+  <meta name="description" content="Les projets de la JCI Comé Excellence : le programme 2027 (numérique, santé, environnement, citoyenneté, culture) et les projets déjà réalisés à Comé.">
+  <link rel="canonical" href="https://jcicomee.org/projets">
+  <meta property="og:title" content="Nos projets — JCI Comé Excellence"><meta property="og:type" content="website"><meta property="og:url" content="https://jcicomee.org/projets">
+  <meta property="og:image" content="https://jcicomee.org/assets/images/equipe-2027/groupe-face.webp"><meta name="theme-color" content="#27377C">
+  <link rel="icon" href="assets/icons/favicon-32.png"><link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="font-body text-ardoise bg-fondclair antialiased">
-  <a href="#contenu" class="skip-link">Aller au contenu principal</a>
-
-  <!-- ===== HEADER ===== -->
-  <header data-site-header data-scrolled="false" class="fixed top-0 inset-x-0 z-50 bg-white border-b border-ardoise/10 transition-shadow duration-300 data-[scrolled=true]:shadow-md">
-    <div class="container-site flex items-center justify-between h-20">
-      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
-        <img src="assets/images/logo/logo-jci-come-optimized.png" alt="JCI Comé Excellence" class="h-12 w-auto" width="210" height="140" />
-      </a>
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Navigation principale">
-        <a href="index.html"          class="nav-link text-marine">Accueil</a>
-        <a href="a-propos.html"       class="nav-link text-marine">À propos</a>
-        <a href="bureau-membres.html" class="nav-link text-marine">Bureau &amp; membres</a>
-        <a href="projets.html"        class="nav-link text-azur-dark after:w-full" aria-current="page">Projets</a>
-        <a href="actualites.html"     class="nav-link text-marine">Actualités</a>
-        <a href="partenaires.html"    class="nav-link text-marine">Partenaires</a>
-        <a href="contact.html"        class="nav-link text-marine">Contact</a>
-      </nav>
-      <div class="hidden lg:block"><a href="adhesion.html" class="btn-primary">Adhérer</a></div>
-      <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"
-              class="lg:hidden relative inline-flex items-center justify-center w-11 h-11 rounded-lg text-marine hover:bg-fondclair">
-        <svg data-icon-open  width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="absolute"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
-        <svg data-icon-close width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="absolute hidden"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- MENU MOBILE -->
-  <div id="menu-mobile" data-menu-panel data-open="false"
-       class="fixed inset-0 z-40 bg-marine text-white transform transition-transform duration-300
-              data-[open=false]:-translate-y-full data-[open=true]:translate-y-0 lg:hidden flex flex-col">
-    <div class="h-20 flex-shrink-0"></div>
-    <nav class="flex-1 flex flex-col items-start justify-center gap-1 container-site">
-      <a href="index.html"          class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">Accueil</a>
-      <a href="a-propos.html"       class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">À propos</a>
-      <a href="bureau-membres.html" class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">Bureau &amp; membres</a>
-      <a href="projets.html"        class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full text-turquoise">Projets</a>
-      <a href="actualites.html"     class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">Actualités</a>
-      <a href="partenaires.html"    class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">Partenaires</a>
-      <a href="contact.html"        class="text-2xl font-heading font-medium py-3 border-b border-white/10 w-full">Contact</a>
-      <a href="adhesion.html" class="btn-primary mt-6">Adhérer</a>
-    </nav>
-  </div>
-
-  <main id="contenu">
-
-    <!-- ===== HERO ===== -->
-    <section class="relative pt-20 overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-marine via-marine to-vert-dark"></div>
-      <div class="absolute inset-0 opacity-10" aria-hidden="true">
-        <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-          <circle cx="200"  cy="100" r="180" fill="none" stroke="#4FD1C5" stroke-width="1"/>
-          <circle cx="1300" cy="350" r="200" fill="none" stroke="#1E96FC" stroke-width="1"/>
-          <circle cx="750"  cy="50"  r="120" fill="none" stroke="#4FD1C5" stroke-width="0.5"/>
-        </svg>
-      </div>
-      <div class="absolute top-10 right-0 w-80 h-80 rounded-full bg-vert/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
-
-      <div class="relative container-site py-20 sm:py-24">
-        <nav aria-label="Fil d'Ariane" class="flex items-center gap-2 text-sm text-white/50 mb-8">
-          <a href="index.html" class="hover:text-white/80 transition-colors">Accueil</a>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          <span class="text-turquoise font-medium">Nos projets</span>
-        </nav>
-
-        <div class="grid lg:grid-cols-2 gap-10 items-end">
-          <div>
-            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] mb-6">
-              Des projets qui créent un impact durable pour<br/><span class="text-turquoise"> Comé et sa jeunesse</span>
-            </h1>
-            <p class="text-white/70 text-lg leading-relaxed max-w-xl">
-              À la JCI Comé Excellence, chaque projet est une réponse concrète aux défis de notre communauté. À travers des initiatives en entrepreneuriat, éducation, citoyenneté active, environnement et développement individuel, nous mobilisons les jeunes pour construire un avenir plus responsable, plus inclusif et plus prospère.
-            </p>
+<body class="v2" data-nav="projets">
+<!-- partial:header -->
+<a href="#contenu" class="skip-link">Aller au contenu principal</a>
+<header class="sticky top-0 z-50 border-b border-jci/10 bg-white/90 backdrop-blur">
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-3" aria-label="JCI Comé Excellence, accueil">
+      <img src="assets/images/logo/logo-jci-come-optimized.png" alt="" class="h-10 w-auto" width="40" height="40">
+      <span class="font-display text-lg font-bold leading-none text-encre">JCI Comé<br><span class="text-jci">Excellence</span></span>
+    </a>
+    <nav class="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Navigation principale">
+      <a data-nav="accueil" href="index.html" class="text-sm font-medium text-gris hover:text-jci">Accueil</a>
+      <a data-nav="a-propos" href="a-propos.html" class="text-sm font-medium text-gris hover:text-jci">À propos</a>
+      <div class="group relative" data-group>
+        <button type="button" data-group-btn aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 text-sm font-medium text-gris hover:text-jci">Équipe
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="absolute left-1/2 top-full z-50 hidden w-72 -translate-x-1/2 pt-3 group-focus-within:block group-hover:block">
+          <div class="rounded-xl border border-jci/10 bg-white p-2 shadow-lg">
+            <a data-nav="cdl" href="bureau-membres.html" class="block rounded-lg px-4 py-3 text-sm font-medium text-encre hover:bg-brume">Comité Directeur Local <span data-annee>2027</span></a>
+            <a data-nav="past-presidents" href="past-presidents.html" class="block rounded-lg px-4 py-3 text-sm font-medium text-encre hover:bg-brume">Past Présidents</a>
           </div>
         </div>
       </div>
-      <div class="relative" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 sm:h-16 block">
-          <path d="M0,80 C360,0 1080,80 1440,20 L1440,80 Z" fill="#F8FAFC"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ===== FILTRES + RECHERCHE ===== -->
-    <section class="container-site pt-10 pb-6">
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <!-- Filtres catégories -->
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
-          <button class="filter-btn active inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-ardoise/20 text-sm font-medium transition-all duration-200 hover:border-marine"
-                  data-filter="tous">
-            Tous
-            <span id="count-tous" class="font-mono text-xs opacity-60"></span>
-          </button>
-          <button class="filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ardoise/20 text-sm font-medium transition-all duration-200 hover:border-marine bg-white"
-                  data-filter="Environnement">
-            <span class="w-2 h-2 rounded-full bg-vert inline-block"></span>Environnement
-          </button>
-          <button class="filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ardoise/20 text-sm font-medium transition-all duration-200 hover:border-marine bg-white"
-                  data-filter="Entrepreneuriat">
-            <span class="w-2 h-2 rounded-full bg-azur inline-block"></span>Entrepreneuriat
-          </button>
-          <button class="filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ardoise/20 text-sm font-medium transition-all duration-200 hover:border-marine bg-white"
-                  data-filter="Éducation">
-            <span class="w-2 h-2 rounded-full bg-turquoise inline-block"></span>Éducation
-          </button>
-        </div>
-        <!-- Compteur résultats -->
-        <p id="results-count" class="text-sm text-ardoise/50 flex-shrink-0"></p>
-      </div>
-    </section>
-
-    <!-- ===== GRILLE PROJETS ===== -->
-    <section class="container-site pb-24">
-      <div id="projets-grid-full" class="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[200px]">
-        <!-- Injecté par JS -->
-      </div>
-      <!-- Message aucun résultat -->
-      <div id="no-results" class="hidden text-center py-20">
-        <p class="text-ardoise/40 text-lg font-heading">Aucun projet ne correspond actuellement à cette catégorie. Découvrez les autres initiatives de la JCI Comé Excellence en affichant l'ensemble de nos projets.</p>
-        <button class="filter-btn mt-4 btn-outline" data-filter="tous" onclick="applyFilter('tous')">Afficher tous les projets</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== MODALE PROJET ===== -->
-  <div id="projet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titre"
-       class="modal-hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
-    <!-- Fond -->
-    <div id="modal-backdrop" class="absolute inset-0 bg-marine/70 backdrop-blur-sm"></div>
-    <!-- Panneau -->
-    <div id="modal-panel" class="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-      <!-- Image -->
-      <div id="modal-image" class="aspect-[16/9] relative overflow-hidden rounded-t-2xl"></div>
-      <!-- Fermer -->
-      <button id="modal-close" aria-label="Fermer" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-marine shadow-md flex items-center justify-center hover:bg-white transition-colors">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      <a data-nav="projets" href="projets.html" class="text-sm font-medium text-gris hover:text-jci">Projets</a>
+      <a data-nav="actualites" href="actualites.html" class="text-sm font-medium text-gris hover:text-jci">Actualités</a>
+      <a data-nav="partenaires" href="partenaires.html" class="text-sm font-medium text-gris hover:text-jci">Partenaires</a>
+      <a data-nav="contact" href="contact.html" class="text-sm font-medium text-gris hover:text-jci">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="adhesion.html" class="btn2 hidden sm:inline-flex">Adhérer</a>
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-jci/20 text-jci lg:hidden" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn>
+        <span class="sr-only">Ouvrir le menu</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <!-- Contenu -->
-      <div class="p-8">
-        <div class="flex flex-wrap items-center gap-3 mb-5">
-          <span id="modal-categorie" class="text-xs font-medium px-3 py-1 rounded-full"></span>
-          <span id="modal-statut"    class="text-xs font-medium px-3 py-1 rounded-full"></span>
-          <span id="modal-date"      class="text-xs font-mono text-ardoise/50 ml-auto"></span>
-        </div>
-        <h2 id="modal-titre" class="font-heading text-2xl font-bold text-marine mb-4"></h2>
-        <p  id="modal-description" class="text-ardoise/80 leading-relaxed mb-6"></p>
-        <!-- Impact -->
-        <div id="modal-impact-block" class="bg-azur/5 border border-azur/20 rounded-xl p-5 mb-6">
-          <p class="text-xs font-semibold text-azur-dark uppercase tracking-wide mb-2">Impact</p>
-          <p id="modal-impact" class="text-sm text-marine font-medium"></p>
-        </div>
-      </div>
     </div>
   </div>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="bg-marine-dark text-white/70">
-    <div class="container-site py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
-      <div>
-        <p class="font-heading text-2xl font-semibold text-white mb-1">JCI <span class="text-turquoise">Comé
-            Excellence</span></p>
-        <p class="text-sm leading-relaxed mb-5">Former - Agir - Impacter - Inspirer</p>
-        <div class="flex items-center gap-3">
-          <a href="https://www.facebook.com/JCI.ComeExcellence?locale=fr_FR" target="_blank" aria-label="Facebook"
-            class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors"><svg
-              width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.17 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.5-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.91h-2.33V22c4.78-.77 8.44-4.94 8.44-9.94Z" />
-            </svg></a>
-          <a href="https://www.instagram.com/jcicomeexcellence/" target="_blank" aria-label="Instagram"
-            class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors"><svg
-              width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="3.8" />
-              <circle cx="17.2" cy="6.8" r="1" />
-            </svg></a>
-          <a href="https://www.linkedin.com/in/jci-com%C3%A9-excellence-3124ab263/" target="_blank"
-            aria-label="LinkedIn"
-            class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors"><svg
-              width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.97V21h-4V9Z" />
-            </svg></a>
-          <a href="https://www.youtube.com/@JCIcomeexcellence" target="_blank" aria-label="YouTube"
-            class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors"><svg
-              width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M23 12s0-3.6-.46-5.3a2.94 2.94 0 0 0-2.07-2.08C18.78 4.15 12 4.15 12 4.15s-6.78 0-8.47.47A2.94 2.94 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.94 2.94 0 0 0 2.07 2.08c1.69.47 8.47.47 8.47.47s6.78 0 8.47-.47a2.94 2.94 0 0 0 2.07-2.08C23 15.6 23 12 23 12Zm-13.5 3.2V8.8L15.5 12l-6 3.2Z" />
-            </svg></a>
-        </div>
-      </div>
-
-      <div>
-        <h3 class="font-heading text-sm font-medium text-white uppercase tracking-wide mb-5">Navigation</h3>
-        <ul class="space-y-3 text-sm">
-          <li><a href="index.html" class="hover:text-white transition-colors">Accueil</a></li>
-          <li><a href="a-propos.html" class="hover:text-white transition-colors">À propos</a></li>
-          <li><a href="bureau-membres.html" class="hover:text-white transition-colors">Bureau &amp; membres</a></li>
-          <li><a href="projets.html" class="hover:text-white transition-colors">Projets &amp; actions</a></li>
-          <li><a href="actualites.html" class="hover:text-white transition-colors">Actualités</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-heading text-sm font-medium text-white uppercase tracking-wide mb-5">Ressources</h3>
-        <ul class="space-y-3 text-sm">
-          <li><a href="partenaires.html" class="hover:text-white transition-colors">Partenaires</a></li>
-          <li><a href="adhesion.html" class="hover:text-white transition-colors">Adhésion</a></li>
-          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
-          <li><a href="https://billets.jcicomee.org" class="hover:text-white transition-colors">Billetterie</a></li>
-          <li><a href="/apps/jci-stafs" class="hover:text-white transition-colors">Application JCI Stafs</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-heading text-sm font-medium text-white uppercase tracking-wide mb-5">Restons en contact</h3>
-        <ul class="space-y-3 text-sm mb-6">
-          <li>Comé, Département du Mono, Bénin</li>
-          <li>+229 01 96 32 03 68</li>
-          <li>jcicomeexcellence13@gmail.com</li>
-        </ul>
-        <form data-newsletter-form class="flex gap-2">
-          <label for="newsletter-email" class="sr-only">Adresse email</label>
-          <input id="newsletter-email" type="email" required placeholder="Votre email"
-            class="min-w-0 flex-1 rounded-lg bg-white/10 border border-white/15 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-turquoise" />
-          <button type="submit"
-            class="flex-shrink-0 bg-turquoise text-marine font-medium text-sm px-4 py-2 rounded-lg hover:bg-turquoise-light transition-colors">S'abonner</button>
-        </form>
-        <p data-newsletter-message class="text-xs text-turquoise mt-2 hidden">Merci ! Votre inscription a bien été prise
-          en compte.</p>
-      </div>
+  <nav id="menu-mobile" class="hidden border-t border-jci/10 bg-white lg:hidden" aria-label="Navigation mobile">
+    <div class="wrap flex flex-col py-3">
+      <a data-nav="accueil" href="index.html" class="py-3 font-medium text-encre">Accueil</a>
+      <a data-nav="a-propos" href="a-propos.html" class="py-3 font-medium text-encre">À propos</a>
+      <p class="pt-3 font-medium text-gris">Équipe</p>
+      <a data-nav="cdl" href="bureau-membres.html" class="ml-1 border-l-2 border-jci/20 py-2.5 pl-4 font-medium text-encre">Comité Directeur Local <span data-annee>2027</span></a>
+      <a data-nav="past-presidents" href="past-presidents.html" class="ml-1 border-l-2 border-jci/20 py-2.5 pl-4 font-medium text-encre">Past Présidents</a>
+      <a data-nav="projets" href="projets.html" class="py-3 font-medium text-encre">Projets</a>
+      <a data-nav="actualites" href="actualites.html" class="py-3 font-medium text-encre">Actualités</a>
+      <a data-nav="partenaires" href="partenaires.html" class="py-3 font-medium text-encre">Partenaires</a>
+      <a data-nav="contact" href="contact.html" class="py-3 font-medium text-encre">Contact</a>
+      <a href="adhesion.html" class="btn2 mt-3">Adhérer à la JCI</a>
     </div>
+  </nav>
+</header>
+<!-- /partial:header -->
+<main id="contenu">
 
-<div class="border-t border-white/10">
-  <div class="container-site py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
-    <p>© <span data-current-year>2026</span> JCI Comé Excellence. Tous droits réservés.</p>
-    <p class="text-center text-white/40">
-      Réalisé par <a href="https://wa.me/+22996320368" target="_blank" class="text-turquoise font-medium hover:text-turquoise-light transition-colors">DigiSaim</a>
-    </p>
-    <div class="flex items-center gap-5">
-      <a href="#" class="hover:text-white transition-colors">Mentions légales</a>
-      <a href="#" class="hover:text-white transition-colors">Politique de confidentialité</a>
+  <section class="bg-brume py-16 sm:py-20">
+    <div class="wrap">
+      <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">Nos projets</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed">Chaque projet répond à un besoin observé à Comé et mobilise les membres, de la préparation à la réalisation. Voici le programme <span data-mandat="annee">2027</span>, puis les projets déjà réalisés.</p>
+      <nav class="mt-8 flex flex-wrap gap-3" aria-label="Aller à une section">
+        <a href="#entreprendre" class="btn2-clair">Entreprendre</a>
+        <a href="#perenniser" class="btn2-clair">Pérenniser</a>
+        <a href="#souvrir" class="btn2-clair">S'ouvrir</a>
+        <a href="#realises" class="btn2-clair">Projets réalisés</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap space-y-20 py-20" data-programme></div>
+
+  <section id="realises" class="scroll-mt-20 bg-brume py-20">
+    <div class="wrap">
+      <h2 class="titre-section">Projets déjà réalisés</h2>
+      <p class="mt-3 max-w-2xl text-lg leading-relaxed">Depuis 2012, l'organisation a mené plus de <span data-chiffre="projetsRealises">40</span> projets. Voici les plus récents.</p>
+      <div data-archives></div>
+    </div>
+  </section>
+
+  <section class="relative isolate overflow-hidden bg-jci py-20 text-white">
+    <img src="assets/images/equipe-2027/mains-poings.webp" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-20" loading="lazy">
+    <div class="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div><h2 class="max-w-xl text-3xl font-bold !text-white sm:text-4xl">Votre engagement peut devenir le prochain projet de Comé.</h2><p class="mt-3 max-w-xl text-white/80">Faites votre demande en ligne. Après étude des candidatures, vous êtes invité à une séance de prise de contact.</p></div>
+      <a href="adhesion.html" class="btn2-orange shrink-0">Faire ma demande d'adhésion</a>
+    </div>
+  </section>
+</main>
+<!-- partial:footer -->
+<footer class="bg-encre text-white/75">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <span class="inline-block"><img src="assets/images/logo/logo-jci-come-blanc.png" alt="JCI Comé Excellence" class="h-12 w-auto" loading="lazy"></span>
+      <p class="mt-5 max-w-sm text-sm leading-relaxed">Des jeunes de 18 à 40 ans qui se forment et agissent pour Comé, depuis 2012. Organisation locale de la Jeune Chambre Internationale.</p>
+      <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm" data-reseaux></p>
+    </div>
+    <div>
+      <h2 class="font-display text-base font-bold text-white">Le site</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a class="hover:text-white" href="index.html">Accueil</a></li>
+        <li><a class="hover:text-white" href="a-propos.html">À propos</a></li>
+        <li><a class="hover:text-white" href="bureau-membres.html">Comité Directeur Local</a></li>
+        <li><a class="hover:text-white" href="past-presidents.html">Past Présidents</a></li>
+        <li><a class="hover:text-white" href="projets.html">Projets</a></li>
+        <li><a class="hover:text-white" href="actualites.html">Actualités</a></li>
+        <li><a class="hover:text-white" href="partenaires.html">Partenaires</a></li>
+        <li><a class="hover:text-white" href="https://billets.jcicomee.org">Billetterie</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display text-base font-bold text-white">Nous joindre</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>Comé, département du Mono, Bénin</li>
+        <li><a class="hover:text-white" href="tel:+2290196320368">+229 01 96 32 03 68</a></li>
+        <li><a class="hover:text-white" href="mailto:jcicomeexcellence13@gmail.com">jcicomeexcellence13@gmail.com</a></li>
+        <li><a class="hover:text-white" href="adhesion.html">Faire une demande d'adhésion</a></li>
+      </ul>
     </div>
   </div>
-</div>
-  </footer>
-
-  <script src="js/components/icons.js"></script>
-  <script src="js/data/projets-data.js"></script>
-  <script src="js/components/card-renderer.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/pages/projets.js"></script>
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col gap-2 py-5 text-xs sm:flex-row sm:justify-between">
+      <p>© <span data-annee>2027</span> JCI Comé Excellence. Tous droits réservés.</p>
+      <p><a class="hover:text-white" href="mentions-legales.html">Mentions légales</a> · <a class="hover:text-white" href="confidentialite.html">Confidentialité</a> · Site réalisé par <a class="hover:text-white" href="https://wa.me/22996320368">DigiSaim</a></p>
+    </div>
+  </div>
+</footer>
+<!-- /partial:footer -->
+<script src="js/data/mandat.js"></script><script src="js/data/projets-data.js"></script>
+<script src="js/site.js"></script><script src="js/pages/projets.js"></script>
 </body>
 </html>

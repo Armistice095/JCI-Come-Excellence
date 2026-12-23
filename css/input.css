@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== DESIGN SYSTEM v2 (mandat 2027+) ===================== */
+@layer components {
+  .v2 { @apply font-texte text-gris bg-white antialiased; }
+  .v2 h1, .v2 h2, .v2 h3, .v2 h4 { @apply font-display text-encre; letter-spacing: -0.02em; }
+  .v2 :focus-visible { outline: 3px solid #EC6724; outline-offset: 3px; border-radius: 4px; }
+  .btn2 { @apply inline-flex items-center justify-center gap-2 rounded-full bg-jci px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-jci-dark; }
+  .btn2-clair { @apply inline-flex items-center justify-center gap-2 rounded-full border border-jci/25 bg-white px-6 py-3 text-sm font-semibold text-jci transition-colors hover:border-jci; }
+  .btn2-orange { @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d4581a]; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .titre-section { @apply text-3xl font-bold sm:text-4xl; }
+  .tuile { @apply relative overflow-hidden bg-brume; }
+  .tuile > img { @apply absolute inset-0 h-full w-full object-cover; }
+}
+
+@layer components {
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-jci focus:px-4 focus:py-2 focus:text-white; }
+  .tuile > img { object-position: 50% 18%; }
+}
+
+@media (min-width: 1024px) {
+  .hero-plein { height: calc(100vh - 4rem); height: calc(100svh - 4rem); min-height: 620px; grid-template-rows: repeat(12, minmax(0, 1fr)); overflow: hidden; }
+}
+
+/* Bandeau partenaires : défilement continu */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 45s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee [aria-hidden="true"] { display: none; }
+}

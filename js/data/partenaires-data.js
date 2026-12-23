@@ -25,7 +25,7 @@ const PARTENAIRES_TYPES = [
 
 const PARTENAIRES_DATA = [
   {
-    nom: "Mairie de  Comé",
+    nom: "Mairie de Comé",
     logo: "assets/images/partenaires/mairie-come.jpg",
     site: "",
     type: "institutionnel",

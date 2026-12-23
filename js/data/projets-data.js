@@ -1,144 +1,281 @@
 // =========================================================
 // DONNÉES PROJETS
-// Pour ajouter un projet :
-//   1. Déposez la photo dans assets/images/projets/
-//   2. Ajoutez un objet dans ce tableau.
-// Sans photo, un dégradé de couleur s'affiche automatiquement.
+// Champs : id, titre, sousTitre?, axe (entreprendre|perenniser|souvrir|null),
+//   annee, categorie, icone, image, date, dateISO, repere?, cibles?,
+//   statut (À venir | Terminé), description, descriptionLongue,
+//   impact, featured, precedent?/suivant? (liens entre éditions)
+// Pour ajouter un projet : déposer la photo dans assets/images/projets/
+// puis ajouter un objet ci-dessous. Sans photo : dégradé automatique.
+// Le budget n'est volontairement PAS publié.
 // =========================================================
 const PROJETS_DATA = [
   {
-    id: "reboisement-littoral",
-    titre: "Reboisement du littoral de Comé",
-    categorie: "Environnement",
-    icone: "leaf",
-    image: "assets/images/projets/reboisement-littoral.jpg",
-
-    description:
-      "À travers cette initiative environnementale, la JCI Comé Excellence ambitionne de contribuer à la restauration des berges du lac Ahémé en mobilisant les communautés, les partenaires et les bénévoles autour d'actions de reboisement et de sensibilisation à la protection des écosystèmes.",
-
-    descriptionLongue:
-      "Le projet vise à renforcer la préservation des berges du lac Ahémé face aux effets de l'érosion et de la dégradation environnementale. Des campagnes de plantation d'arbres seront organisées avec la participation des jeunes, des communautés locales et des partenaires institutionnels. En parallèle, des séances de sensibilisation dans les établissements scolaires et les villages riverains permettront de promouvoir les bonnes pratiques en matière de protection de l'environnement et de développement durable.",
-
-    date: "Mars 2026",
-    statut: "À venir",
-    impact: "Mobilisation citoyenne · Reboisement · Sensibilisation environnementale",
-    featured: true
-  },
-
-  {
-    id: "academie-entrepreneurs",
-    titre: "Académie des jeunes entrepreneurs",
-    categorie: "Entrepreneuriat",
-    icone: "briefcase",
-    image: "assets/images/projets/academie-entrepreneurs.jpg",
-
-    description:
-      "Un programme conçu pour accompagner les jeunes entrepreneurs et porteurs de projets à travers des formations, du mentorat et des ateliers pratiques afin de renforcer leurs compétences et favoriser la création d'entreprises durables.",
-
-    descriptionLongue:
-      "L'Académie des jeunes entrepreneurs offrira un parcours d'accompagnement complet, allant de la conception du projet à sa structuration et à son lancement. Les participants bénéficieront de sessions de formation, de rencontres avec des experts, d'un accompagnement personnalisé ainsi que d'opportunités de réseautage avec des entrepreneurs et partenaires. L'objectif est de développer une nouvelle génération de jeunes leaders capables de créer des entreprises innovantes et génératrices d'emplois.",
-
-    date: "Janvier 2026",
-    statut: "À venir",
-    impact: "Formation · Mentorat · Réseautage · Accompagnement entrepreneurial",
-    featured: true
-  },
-
-  {
-    id: "lire-pour-reussir",
-    titre: "Lire pour réussir",
-    categorie: "Éducation",
-    icone: "book",
-    image: "assets/images/projets/lire-pour-reussir.jpg",
-
-    description:
-      "Parce que la lecture est un moteur de réussite, ce projet a pour ambition de favoriser l'accès aux livres et de développer le goût de la lecture chez les enfants et les jeunes grâce à des actions éducatives et des dons d'ouvrages.",
-
-    descriptionLongue:
-      "À travers cette initiative, la JCI Comé Excellence souhaite contribuer à l'amélioration de l'environnement éducatif dans les écoles de la commune de Comé. Des collectes de livres, des dons d'ouvrages, l'aménagement d'espaces de lecture et l'organisation d'activités pédagogiques permettront d'encourager les jeunes à lire davantage, à développer leur curiosité et à renforcer leurs compétences scolaires.",
-
-    date: "Novembre 2025",
-    statut: "À venir",
-    impact: "Collecte de livres · Espaces de lecture · Sensibilisation des élèves",
-    featured: true
+    "statut": "À venir",
+    "featured": true,
+    "annee": 2027,
+    "image": "assets/images/projets/jeunes-filles-artisanes-2027.jpg",
+    "id": "jeunes-filles-artisanes-2027",
+    "titre": "Jeunes filles artisanes : santé, hygiène et autonomie",
+    "axe": "entreprendre",
+    "categorie": "Santé",
+    "icone": "heart",
+    "date": "28 mai 2027",
+    "dateISO": "2027-05-28",
+    "repere": "Journée mondiale de l'hygiène menstruelle",
+    "cibles": [
+      "Jeunes filles artisanes",
+      "Apprenties",
+      "Jeunes femmes en situation de vulnérabilité"
+    ],
+    "description": "Un projet destiné prioritairement aux jeunes filles artisanes, apprenties et jeunes femmes en situation de vulnérabilité pour renforcer leurs connaissances en matière de santé et d'autonomisation.",
+    "descriptionLongue": "Le projet vise à renforcer les connaissances des participantes sur l'hygiène corporelle et menstruelle, la santé sexuelle et reproductive, ainsi que la prévention des situations susceptibles de compromettre leur santé, leur parcours professionnel ou leur autonomisation. Les échanges sont conduits avec l'appui de personnes qualifiées afin de garantir une information fiable.",
+    "impact": "Santé · Hygiène · Autonomisation des jeunes filles"
   },
   {
-  id: "impacts-educatifs",
-  titre: "Impacts Éducatifs",
-  categorie: "Éducation",
-  icone: "book-open",
-  image: "assets/images/projets/impacts-educatifs.jpg",
-  description:
-    "Une initiative éducative destinée à accompagner les apprenants à travers des activités de sensibilisation, de partage de connaissances et de renforcement de leurs capacités.",
-  descriptionLongue:
-    "Organisé à Agatogbo, le projet Impacts Éducatifs a offert aux apprenants un cadre d'échanges, d'apprentissage et de motivation favorisant leur réussite scolaire et leur développement personnel. Grâce à l'implication des bénévoles et partenaires, cette activité a permis de transmettre des connaissances utiles tout en encourageant les jeunes à croire en leur potentiel.",
-  date: "20 Février 2026",
-  statut: "Terminé",
-  impact: "Éducation · Sensibilisation · Renforcement des capacités",
-  featured: false
-},
-
-{
-  id: "semences-jci",
-  titre: "SEMENCES JCI",
-  categorie: "Développement personnel",
-  icone: "users",
-  image: "assets/images/projets/semences-jci.jpg",
-  description:
-    "Une journée de découverte et de partage dédiée aux enfants afin de promouvoir les valeurs de leadership, de citoyenneté et de vivre-ensemble.",
-  descriptionLongue:
-    "À travers des activités ludiques, des ateliers d'apprentissage et un circuit touristique, les enfants ont vécu une expérience enrichissante placée sous le signe de l'amitié, de la découverte et de la convivialité. Le projet SEMENCES JCI illustre l'engagement de la JCI Comé Excellence à investir dans la jeunesse en développant dès le plus jeune âge les valeurs de responsabilité, de leadership et d'ouverture sur le monde.",
-  date: "2026",
-  statut: "Terminé",
-  impact: "Jeunesse · Leadership · Citoyenneté",
-  featured: true
-},
-
-{
-  id: "operation-salubrite",
-  titre: "Opération de Salubrité",
-  categorie: "Environnement",
-  icone: "trash-2",
-  image: "assets/images/projets/operation-salubrite.jpg",
-  description:
-    "Une grande opération citoyenne de salubrité menée par les aspirants de la JCI Comé Excellence afin de promouvoir un cadre de vie propre et sensibiliser la population à la protection de l'environnement.",
-  descriptionLongue:
-    "Réalisée le 23 août 2025 dans l'arrondissement central de Comé, cette activité 100 % aspirants a mobilisé membres, partenaires et citoyens autour d'une vaste opération de nettoyage. Au-delà de l'assainissement des espaces publics, cette initiative a démontré le leadership, l'esprit d'équipe et l'engagement citoyen des jeunes de la JCI Comé Excellence en faveur d'une commune plus propre et plus agréable à vivre.",
-  date: "23 Août 2025",
-  statut: "Terminé",
-  impact: "Salubrité · Mobilisation citoyenne · Leadership des aspirants",
-  featured: true
-},
-
-{
-  id: "brisons-solitude",
-  titre: "Brisons la solitude, elle tue",
-  categorie: "Communauté",
-  icone: "heart",
-  image: "assets/images/projets/brisons-solitude.jpg",
-  description:
-    "Un projet solidaire destiné à renforcer les liens sociaux, promouvoir la solidarité et sensibiliser la communauté à l'importance du soutien envers les personnes isolées.",
-  descriptionLongue:
-    "Le rendu du projet, organisé le 17 mai 2025, a réuni membres, partenaires et sympathisants de la JCI Comé Excellence autour d'un moment de partage, de fraternité et de reconnaissance. Cette initiative a permis de rappeler l'importance de la solidarité, du vivre-ensemble et de l'engagement citoyen. La cérémonie s'est clôturée par un moment convivial marqué par des hommages aux différents partenaires et acteurs ayant contribué au succès du projet.",
-  date: "17 Mai 2025",
-  statut: "Terminé",
-  impact: "Solidarité · Inclusion sociale · Engagement citoyen",
-  featured: true
-},
-
-{
-  id: "future-planet",
-  titre: "Future Planet",
-  categorie: "Environnement",
-  icone: "leaf",
-  image: "assets/images/projets/future-planet.jpg",
-  description:
-    "Future Planet est une initiative de sensibilisation environnementale visant à promouvoir des habitudes de consommation plus saines en réduisant l'utilisation des sachets plastiques pour les aliments.",
-  descriptionLongue:
-    "Organisé au CEG 2 Agatogbo, le projet Future Planet a permis de sensibiliser les élèves ainsi que les femmes restauratrices aux risques sanitaires et environnementaux liés à l'utilisation des sachets plastiques pour les aliments chauds. À travers des échanges interactifs et des conseils pratiques, les participants ont découvert des alternatives plus respectueuses de la santé et de l'environnement, contribuant ainsi à la promotion d'un mode de vie plus durable.",
-  date: "27 Mars 2024",
-  statut: "Terminé",
-  impact: "Sensibilisation · Santé · Protection de l'environnement",
-  featured: false
-}
+    "statut": "À venir",
+    "featured": true,
+    "annee": 2027,
+    "image": "assets/images/projets/future-planete-2027.jpg",
+    "id": "future-planete-2027",
+    "titre": "Future Planète",
+    "sousTitre": "Agir aujourd'hui pour préserver demain",
+    "axe": "entreprendre",
+    "categorie": "Environnement",
+    "icone": "leaf",
+    "date": "5 juin 2027",
+    "dateISO": "2027-06-05",
+    "repere": "Journée mondiale de l'environnement",
+    "precedent": "future-planet",
+    "description": "Promouvoir des comportements responsables vis-à-vis de l'environnement : réduction des sachets plastiques pour les repas chauds, salubrité et gestion des déchets au CEG2 Agatogbo.",
+    "descriptionLongue": "Dans la continuité des engagements environnementaux de la JCI Comé Excellence, Future Planète promeut la réduction de l'utilisation des sachets plastiques pour les repas chauds. Le projet comprend des actions de salubrité au CEG2 Agatogbo, le recyclage des déchets plastiques en poubelles et le don de poubelles à l'établissement.",
+    "impact": "Environnement · Salubrité · Gestion des déchets"
+  },
+  {
+    "statut": "À venir",
+    "featured": false,
+    "annee": 2027,
+    "image": "assets/images/projets/campagne-citoyenne-drogue-2027.jpg",
+    "id": "campagne-citoyenne-drogue-2027",
+    "titre": "Campagne citoyenne online — Jeunesse sans drogue",
+    "sousTitre": "Acte 2 · Informer et prévenir",
+    "axe": "entreprendre",
+    "categorie": "Citoyenneté",
+    "icone": "shield",
+    "date": "26 juin 2027",
+    "dateISO": "2027-06-26",
+    "repere": "Journée internationale contre l'abus et le trafic de drogues",
+    "description": "Sensibiliser les jeunes sur les méfaits de la consommation des stupéfiants à travers des visuels diffusés sur les canaux digitaux.",
+    "descriptionLongue": "Cet acte vise à sensibiliser les jeunes sur les méfaits de la consommation des stupéfiants à travers la réalisation de visuels publiés sur les canaux digitaux. L'objectif est de contribuer à la réduction de la délinquance qui prend de l'ampleur dans nos communautés et met en péril la vie de plusieurs innocents.",
+    "impact": "Prévention · Jeunesse · Communication digitale"
+  },
+  {
+    "statut": "À venir",
+    "featured": true,
+    "annee": 2027,
+    "image": "assets/images/projets/impact-numerique-2027.jpg",
+    "id": "impact-numerique-2027",
+    "titre": "Impact Numérique 2027",
+    "sousTitre": "Les opportunités du numérique à l'ère de l'intelligence artificielle",
+    "axe": "entreprendre",
+    "categorie": "Numérique",
+    "icone": "device-laptop",
+    "date": "15 juillet 2027",
+    "dateISO": "2027-07-15",
+    "repere": "Journée mondiale des compétences des jeunes",
+    "cibles": [
+      "Élèves",
+      "Étudiants",
+      "Jeunes entrepreneurs",
+      "Artisans",
+      "Chercheurs d'emploi",
+      "Jeunes professionnels"
+    ],
+    "description": "Familiariser les jeunes avec les opportunités offertes par le numérique et l'intelligence artificielle, pour un usage responsable et productif.",
+    "descriptionLongue": "À travers des sessions d'information, des échanges avec des professionnels et des ateliers pratiques, les participants sont initiés à l'IA, à la création de contenu, au marketing digital, à la recherche d'emploi et à l'entrepreneuriat.",
+    "impact": "Numérique · Intelligence artificielle · Employabilité"
+  },
+  {
+    "statut": "À venir",
+    "featured": false,
+    "annee": 2027,
+    "image": "assets/images/projets/campagne-citoyenne-loi-2027.jpg",
+    "id": "campagne-citoyenne-loi-2027",
+    "titre": "Campagne citoyenne online — Comprendre la loi",
+    "sousTitre": "Acte 1 · Agir en citoyen responsable",
+    "axe": "entreprendre",
+    "categorie": "Citoyenneté",
+    "icone": "scale",
+    "date": "15 septembre 2027",
+    "dateISO": "2027-09-15",
+    "repere": "Journée internationale de la démocratie",
+    "description": "Vulgariser les lois béninoises peu connues du public grâce à des affiches de campagne et des capsules vidéo en langage simple.",
+    "descriptionLongue": "La JCI Comé Excellence contribue au renforcement de la culture juridique et citoyenne à travers des affiches de campagne et des capsules vidéo. Le projet informe les populations sur leurs droits et devoirs, ainsi que sur les dispositions légales relatives à la citoyenneté, à la salubrité publique et à la protection de l'environnement.",
+    "impact": "Culture juridique · Citoyenneté · Droits et devoirs"
+  },
+  {
+    "statut": "À venir",
+    "featured": true,
+    "annee": 2027,
+    "image": "assets/images/projets/brisons-la-solitude-2027.jpg",
+    "id": "brisons-la-solitude-2027",
+    "titre": "Brisons la solitude",
+    "sousTitre": "Non-stigmatisation des personnes vivant avec le VIH",
+    "axe": "entreprendre",
+    "categorie": "Santé",
+    "icone": "heart",
+    "date": "1er décembre 2027",
+    "dateISO": "2027-12-01",
+    "repere": "Journée mondiale de lutte contre le sida",
+    "precedent": "brisons-solitude",
+    "description": "Aborder la question du VIH sous l'angle de l'information, de la prévention, de l'inclusion et du respect de la dignité humaine.",
+    "descriptionLongue": "Le projet sensibilise sur les modes de transmission du VIH, informe sur les moyens de prévention et propose des séances d'autodépistage, dans un esprit d'inclusion et de respect de la dignité humaine.",
+    "impact": "Prévention · Inclusion · Lutte contre la stigmatisation"
+  },
+  {
+    "statut": "À venir",
+    "featured": false,
+    "annee": 2027,
+    "image": "assets/images/projets/semence-2027.jpg",
+    "id": "semence-2027",
+    "titre": "SEMENCE JCI 2027",
+    "axe": "perenniser",
+    "categorie": "Développement personnel",
+    "icone": "users",
+    "date": "Avril 2027",
+    "dateISO": "2027-04",
+    "repere": "Journée dédiée aux enfants Jaycee",
+    "precedent": "semences-jci",
+    "description": "Une journée touristique, éducative et récréative dédiée aux enfants Jaycee, sous le signe de la découverte, du partage et de la convivialité.",
+    "descriptionLongue": "La Semence JCI 2027 offre aux enfants Jaycee une journée de découverte, de partage et de convivialité afin de favoriser leur épanouissement et de renforcer les liens entre eux.",
+    "impact": "Enfance · Convivialité · Transmission"
+  },
+  {
+    "statut": "À venir",
+    "featured": true,
+    "annee": 2027,
+    "image": "assets/images/projets/15-ans-jci-come-excellence.jpg",
+    "id": "15-ans-jci-come-excellence",
+    "titre": "Les 15 ans de la JCI Comé Excellence",
+    "axe": "perenniser",
+    "categorie": "Vie associative",
+    "icone": "flag",
+    "date": "Septembre 2027",
+    "dateISO": "2027-09",
+    "repere": "Quinze années d'engagement (2012 – 2027)",
+    "description": "Une grande soirée de gala pour commémorer quinze années d'existence, reconnaître les contributions passées et valoriser l'héritage de l'Organisation Locale.",
+    "descriptionLongue": "Cette célébration est un moment de commémoration, de reconnaissance des contributions passées et de valorisation de l'héritage de la JCI Comé Excellence, dans un esprit de fraternité, de continuité et de pérennisation.",
+    "impact": "Mémoire · Fraternité · Héritage"
+  },
+  {
+    "statut": "À venir",
+    "featured": false,
+    "annee": 2027,
+    "image": "assets/images/projets/soiree-culturelle-houeyogbe-2027.jpg",
+    "id": "soiree-culturelle-houeyogbe-2027",
+    "titre": "Soirée culturelle à Houéyogbé",
+    "axe": "souvrir",
+    "categorie": "Culture",
+    "icone": "map-pin",
+    "date": "Août 2027",
+    "dateISO": "2027-08",
+    "repere": "Valorisation de la culture locale",
+    "description": "Un cadre de découverte et de valorisation de la culture locale, de promotion des talents et de rapprochement entre jeunes de différentes communautés.",
+    "descriptionLongue": "Organisée à Houéyogbé, cette soirée favorise la découverte de la culture locale, la promotion des talents et le rapprochement entre jeunes de différentes communautés, dans un esprit de fraternité et de convivialité.",
+    "impact": "Culture · Talents · Fraternité"
+  },
+  {
+    "statut": "À venir",
+    "featured": false,
+    "annee": 2027,
+    "image": "assets/images/projets/jumelage-jci-ouaga-excellence.jpg",
+    "id": "jumelage-jci-ouaga-excellence",
+    "titre": "Jumelage avec la JCI Ouaga Excellence",
+    "axe": "souvrir",
+    "categorie": "Coopération",
+    "icone": "arrow-right",
+    "date": "Toute l'année 2027",
+    "dateISO": "2027",
+    "repere": "Coopération entre Organisations Locales",
+    "description": "Consolider les liens entre la JCI Comé Excellence et la JCI Ouaga Excellence en vue de formaliser un accord de jumelage.",
+    "descriptionLongue": "Échanges réguliers, visites réciproques, partage d'expériences et réalisation d'activités communes entre les deux Organisations Locales, en vue de formaliser un accord de jumelage.",
+    "impact": "Coopération · Échanges · Jumelage"
+  },
+  {
+    "id": "impacts-educatifs",
+    "titre": "Impacts Éducatifs",
+    "categorie": "Éducation",
+    "icone": "book-open",
+    "image": "assets/images/projets/impacts-educatifs.jpg",
+    "description": "Une initiative éducative destinée à accompagner les apprenants à travers des activités de sensibilisation, de partage de connaissances et de renforcement de leurs capacités.",
+    "descriptionLongue": "Organisé à Agatogbo, le projet Impacts Éducatifs a offert aux apprenants un cadre d'échanges, d'apprentissage et de motivation favorisant leur réussite scolaire et leur développement personnel. Grâce à l'implication des bénévoles et partenaires, cette activité a permis de transmettre des connaissances utiles tout en encourageant les jeunes à croire en leur potentiel.",
+    "date": "20 Février 2026",
+    "statut": "Terminé",
+    "impact": "Éducation · Sensibilisation · Renforcement des capacités",
+    "featured": false,
+    "annee": 2026,
+    "axe": null
+  },
+  {
+    "id": "semences-jci",
+    "titre": "SEMENCES JCI",
+    "categorie": "Développement personnel",
+    "icone": "users",
+    "image": "assets/images/projets/semences-jci.jpg",
+    "description": "Une journée de découverte et de partage dédiée aux enfants afin de promouvoir les valeurs de leadership, de citoyenneté et de vivre-ensemble.",
+    "descriptionLongue": "À travers des activités ludiques, des ateliers d'apprentissage et un circuit touristique, les enfants ont vécu une expérience enrichissante placée sous le signe de l'amitié, de la découverte et de la convivialité. Le projet SEMENCES JCI illustre l'engagement de la JCI Comé Excellence à investir dans la jeunesse en développant dès le plus jeune âge les valeurs de responsabilité, de leadership et d'ouverture sur le monde.",
+    "date": "2026",
+    "statut": "Terminé",
+    "impact": "Jeunesse · Leadership · Citoyenneté",
+    "featured": false,
+    "annee": 2026,
+    "axe": "perenniser",
+    "suivant": "semence-2027"
+  },
+  {
+    "id": "operation-salubrite",
+    "titre": "Opération de Salubrité",
+    "categorie": "Environnement",
+    "icone": "trash-2",
+    "image": "assets/images/projets/operation-salubrite.jpg",
+    "description": "Une grande opération citoyenne de salubrité menée par les aspirants de la JCI Comé Excellence afin de promouvoir un cadre de vie propre et sensibiliser la population à la protection de l'environnement.",
+    "descriptionLongue": "Réalisée le 23 août 2025 dans l'arrondissement central de Comé, cette activité 100 % aspirants a mobilisé membres, partenaires et citoyens autour d'une vaste opération de nettoyage. Au-delà de l'assainissement des espaces publics, cette initiative a démontré le leadership, l'esprit d'équipe et l'engagement citoyen des jeunes de la JCI Comé Excellence en faveur d'une commune plus propre et plus agréable à vivre.",
+    "date": "23 Août 2025",
+    "statut": "Terminé",
+    "impact": "Salubrité · Mobilisation citoyenne · Leadership des aspirants",
+    "featured": false,
+    "annee": 2025,
+    "axe": null
+  },
+  {
+    "id": "brisons-solitude",
+    "titre": "Brisons la solitude, elle tue",
+    "categorie": "Communauté",
+    "icone": "heart",
+    "image": "assets/images/projets/brisons-solitude.jpg",
+    "description": "Un projet solidaire destiné à renforcer les liens sociaux, promouvoir la solidarité et sensibiliser la communauté à l'importance du soutien envers les personnes isolées.",
+    "descriptionLongue": "Le rendu du projet, organisé le 17 mai 2025, a réuni membres, partenaires et sympathisants de la JCI Comé Excellence autour d'un moment de partage, de fraternité et de reconnaissance. Cette initiative a permis de rappeler l'importance de la solidarité, du vivre-ensemble et de l'engagement citoyen. La cérémonie s'est clôturée par un moment convivial marqué par des hommages aux différents partenaires et acteurs ayant contribué au succès du projet.",
+    "date": "17 Mai 2025",
+    "statut": "Terminé",
+    "impact": "Solidarité · Inclusion sociale · Engagement citoyen",
+    "featured": false,
+    "annee": 2025,
+    "axe": "entreprendre",
+    "suivant": "brisons-la-solitude-2027"
+  },
+  {
+    "id": "future-planet",
+    "titre": "Future Planet",
+    "categorie": "Environnement",
+    "icone": "leaf",
+    "image": "assets/images/projets/future-planet.jpg",
+    "description": "Future Planet est une initiative de sensibilisation environnementale visant à promouvoir des habitudes de consommation plus saines en réduisant l'utilisation des sachets plastiques pour les aliments.",
+    "descriptionLongue": "Organisé au CEG 2 Agatogbo, le projet Future Planet a permis de sensibiliser les élèves ainsi que les femmes restauratrices aux risques sanitaires et environnementaux liés à l'utilisation des sachets plastiques pour les aliments chauds. À travers des échanges interactifs et des conseils pratiques, les participants ont découvert des alternatives plus respectueuses de la santé et de l'environnement, contribuant ainsi à la promotion d'un mode de vie plus durable.",
+    "date": "27 Mars 2024",
+    "statut": "Terminé",
+    "impact": "Sensibilisation · Santé · Protection de l'environnement",
+    "featured": false,
+    "annee": 2024,
+    "axe": "entreprendre",
+    "suivant": "future-planete-2027"
+  }
 ];

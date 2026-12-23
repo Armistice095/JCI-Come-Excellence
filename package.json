@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "Site officiel de JCI Comé Excellence",
   "scripts": {
-    "dev": "tailwindcss -i ./css/tailwind-input.css -o ./css/output.css --watch",
-    "serve": "npm run build && npx serve dist",
-    "build:css": "tailwindcss -i ./css/tailwind-input.css -o ./css/output.css --minify",
+    "dev": "tailwindcss -i ./css/input.css -o ./css/site.css --watch",
+    "css": "tailwindcss -i ./css/input.css -o ./css/site.css --minify",
+    "sync": "node scripts/sync-partials.mjs",
     "build": "node scripts/build.mjs",
+    "serve": "npm run build && npx serve dist",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },

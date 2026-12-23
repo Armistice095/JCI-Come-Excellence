@@ -1,50 +1,17 @@
-/** @type {import('tailwindcss').Config} */
+/** Design system v2 : charte tirée du logo. Ne contient AUCUNE règle de l'ancien design. */
 module.exports = {
-  content: [
-    "./*.html",
-    "./js/**/*.js"
-  ],
+  content: ["./*.html", "./partials/*.html", "./js/**/*.js"],
   theme: {
     extend: {
       colors: {
-        marine: {
-          DEFAULT: "#14123A",
-          light: "#211E54",
-          dark: "#0B0A22"
-        },
-        azur: {
-          DEFAULT: "#1E96FC",
-          light: "#5DB4FD",
-          dark: "#0C6FCB"
-        },
-        turquoise: {
-          DEFAULT: "#4FD1C5",
-          light: "#9FE8DF",
-          dark: "#2EA89B"
-        },
-        vert: {
-          DEFAULT: "#0F766E",
-          light: "#14B8A6",
-          dark: "#0B544E"
-        },
-        ardoise: {
-          DEFAULT: "#334155",
-          light: "#64748B",
-          dark: "#1E293B"
-        },
-        fondclair: "#F8FAFC"
+        jci: { DEFAULT: "#27377C", dark: "#1A2557", light: "#3A4DA0" },
+        rouge: "#E93B32", orange: "#EC6724", ciel: "#168DC2",
+        brume: "#EEF2FA", encre: "#141B3D", gris: "#4A5372",
       },
       fontFamily: {
-        heading: ["Poppins", "sans-serif"],
-        body: ["Inter", "sans-serif"]
-      },
-      boxShadow: {
-        card: "0 4px 24px -8px rgba(20, 18, 58, 0.12)"
-      },
-      borderRadius: {
-        xl2: "1.25rem"
+        display: ["Bricolage Grotesque", "sans-serif"],
+        texte: ["Figtree", "sans-serif"]
       }
     }
-  },
-  plugins: []
+  }
 };

@@ -1,213 +1,56 @@
-/* =====================================================
-   projets.js — Filtres, grille et modale détail
-   ===================================================== */
+/* Page Projets : programme de l'année (par axe) + projets déjà réalisés.
+   Les deux utilisent la même carte. Tout vient de js/data/projets-data.js.
+   Photo d'un projet : déposer assets/images/projets/<id>.jpg — elle remplace
+   automatiquement la vignette colorée. */
+(function () {
+  var A = function (p) { return (window.__A && window.__A[p]) || p; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  var AXE = {
+    entreprendre: { texte: "text-orange", filet: "border-orange" },
+    perenniser: { texte: "text-jci", filet: "border-jci" },
+    souvrir: { texte: "text-ciel", filet: "border-ciel" }
+  };
+  var BADGE = { "À venir": "bg-orange/10 text-[#B4480F]", "Terminé": "bg-jci/10 text-jci" };
+  var badge = function (s) { return '<span class="inline-block rounded-full px-3 py-1 text-xs font-semibold ' + (BADGE[s] || BADGE["Terminé"]) + '">' + esc(s) + "</span>"; };
+  var parId = function (id) { return PROJETS_DATA.filter(function (p) { return p.id === id; })[0]; };
+  var LARGEUR = "w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]";
 
-var currentFilter = "tous";
+  document.querySelectorAll("[data-mandat]").forEach(function (el) { el.textContent = MANDAT.annee; });
+  document.querySelectorAll("[data-chiffre]").forEach(function (el) { el.textContent = MANDAT.chiffres[el.dataset.chiffre]; });
 
-/* Couleurs par catégorie */
-var CAT_GRADIENT = {
-  "Environnement": "from-vert to-vert-dark",
-  "Entrepreneuriat": "from-azur to-azur-dark",
-  "Éducation": "from-turquoise to-vert-dark",
-  "Citoyenneté": "from-marine-light to-marine-dark",
-  "Innovation": "from-azur-dark to-marine"
-};
-var CAT_DOT = {
-  "Environnement": "#0F766E",
-  "Entrepreneuriat": "#1E96FC",
-  "Éducation": "#4FD1C5",
-  "Citoyenneté": "#14123A",
-  "Innovation": "#0C6FCB"
-};
-var STATUT_CLASS = {
-  "En cours":  "badge-en-cours",
-  "Terminé":   "badge-termine",
-  "Planifié":  "badge-planifie"
-};
-
-/* ---------- Construction d'une carte projet ---------- */
-function buildCard(p, index) {
-  var grad = CAT_GRADIENT[p.categorie] || "from-marine to-azur-dark";
-  var dot  = CAT_DOT[p.categorie] || "#1E96FC";
-
-  var mediaHtml =
-    '<div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br ' + grad + '">' +
-      '<div class="absolute inset-0 flex items-center justify-center text-white/20">' + icon(p.icone || "flag", 48) + '</div>' +
-      (p.image ? '<img src="' + p.image + '" alt="' + p.titre + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />' : '') +
-      '<div class="absolute inset-0 bg-gradient-to-t from-marine/40 to-transparent"></div>' +
-      '<span class="absolute top-3 left-3 inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-white/95 text-marine shadow-sm">' +
-        '<span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:' + dot + '"></span>' + p.categorie +
-      '</span>' +
-      (p.statut ? '<span class="absolute top-3 right-3 text-xs font-medium px-2.5 py-1 rounded-full ' + (STATUT_CLASS[p.statut] || "badge-termine") + '">' + p.statut + '</span>' : '') +
-    '</div>';
-
-  var delay = (index % 3) * 80;
-  var card  = document.createElement("article");
-  card.className = "projet-card group bg-white rounded-2xl border border-ardoise/10 overflow-hidden flex flex-col shadow-card hover:-translate-y-1 hover:shadow-xl cursor-pointer";
-  card.dataset.categorie = p.categorie;
-  card.dataset.id = p.id;
-  card.style.transitionDelay = delay + "ms";
-  card.setAttribute("tabindex", "0");
-  card.setAttribute("aria-label", "Voir le détail du projet : " + p.titre);
-  card.innerHTML =
-    mediaHtml +
-    '<div class="p-6 flex flex-col flex-1">' +
-      '<h2 class="font-heading text-lg font-semibold text-marine mb-2 group-hover:text-azur-dark transition-colors">' + p.titre + '</h2>' +
-      '<p class="text-sm text-ardoise/75 leading-relaxed mb-4 flex-1">' + p.description + '</p>' +
-      (p.impact ? '<p class="text-xs text-ardoise/50 font-mono mb-4 leading-relaxed border-t border-ardoise/8 pt-3">' + p.impact + '</p>' : '') +
-      '<div class="flex items-center justify-between">' +
-        '<span class="text-xs font-mono text-ardoise/50">' + (p.date || "") + '</span>' +
-        '<span class="inline-flex items-center gap-1 text-sm font-medium text-azur-dark group-hover:gap-2 transition-all">' +
-          'Détails ' + icon("arrow-right", 15) +
-        '</span>' +
-      '</div>' +
-    '</div>';
-
-  /* Ouvrir la modale au clic ou Entrée */
-  function openDetail() { openModal(p); }
-  card.addEventListener("click", openDetail);
-  card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(); } });
-
-  return card;
-}
-
-/* ---------- Rendu de la grille ---------- */
-function renderGrid(filter) {
-  var grid = document.getElementById("projets-grid-full");
-  var noRes = document.getElementById("no-results");
-  if (!grid) return;
-
-  /* Mise à jour compteur total */
-  var countEl = document.getElementById("count-tous");
-  if (countEl) countEl.textContent = "(" + PROJETS_DATA.length + ")";
-
-  /* Filtrage */
-  var liste = filter === "tous"
-    ? PROJETS_DATA
-    : PROJETS_DATA.filter(function (p) { return p.categorie === filter; });
-
-  var results = document.getElementById("results-count");
-  if (results) results.textContent = liste.length + " projet" + (liste.length > 1 ? "s" : "");
-
-  if (liste.length === 0) {
-    grid.innerHTML = "";
-    if (noRes) noRes.classList.remove("hidden");
-    return;
-  }
-  if (noRes) noRes.classList.add("hidden");
-
-  /* Vider et reconstruire */
-  grid.innerHTML = "";
-  liste.forEach(function (p, i) {
-    var card = buildCard(p, i);
-    grid.appendChild(card);
-  });
-
-  /* Déclencher le scroll-reveal sur les nouvelles cartes */
-  if (typeof initScrollReveal === "function") {
-    setTimeout(initScrollReveal, 30);
-  }
-}
-
-/* ---------- Filtres ---------- */
-function applyFilter(filter) {
-  currentFilter = filter;
-  document.querySelectorAll(".filter-btn").forEach(function (btn) {
-    var on = btn.dataset.filter === filter;
-    btn.classList.toggle("active", on);
-    if (!on) btn.classList.remove("active");
-  });
-  renderGrid(filter);
-}
-
-function initFilters() {
-  document.querySelectorAll(".filter-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () { applyFilter(btn.dataset.filter); });
-  });
-}
-
-/* ---------- Modale ---------- */
-function openModal(p) {
-  var modal   = document.getElementById("projet-modal");
-  var imgEl   = document.getElementById("modal-image");
-  var titreEl = document.getElementById("modal-titre");
-  var catEl   = document.getElementById("modal-categorie");
-  var statEl  = document.getElementById("modal-statut");
-  var dateEl  = document.getElementById("modal-date");
-  var descEl  = document.getElementById("modal-description");
-  var impEl   = document.getElementById("modal-impact");
-  var impBlk  = document.getElementById("modal-impact-block");
-  if (!modal) return;
-
-  /* Image ou dégradé */
-  var grad = CAT_GRADIENT[p.categorie] || "from-marine to-azur-dark";
-  imgEl.className = "aspect-[16/9] relative overflow-hidden rounded-t-2xl bg-gradient-to-br " + grad;
-  imgEl.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-white/20">' + icon(p.icone || "flag", 64) + '</div>';
-  if (p.image) {
-    var img = new Image();
-    img.src = p.image;
-    img.alt = p.titre;
-    img.className = "absolute inset-0 w-full h-full object-cover";
-    img.onerror = function () { this.remove(); };
-    imgEl.appendChild(img);
+  // Vignette affichée tant qu'il n'y a pas de photo : date en grand + journée repère
+  function vignette(p, c) {
+    var d = p.dateISO || "", gros, petit;
+    if (d.length === 10) { gros = parseInt(d.slice(8), 10); petit = MOIS[parseInt(d.slice(5, 7), 10) - 1]; }
+    else if (d.length === 7) { gros = MOIS[parseInt(d.slice(5, 7), 10) - 1]; petit = d.slice(0, 4); }
+    else { gros = d || "—"; petit = "toute l'année"; }
+    return '<div class="absolute inset-0 flex flex-col justify-between p-5"><p class="max-w-[85%] text-sm font-semibold leading-snug text-encre">' + esc(p.repere || p.categorie) + "</p>" +
+      '<p class="font-display font-extrabold leading-none ' + c.texte + '"><span class="text-6xl">' + gros + '</span> <span class="text-2xl">' + petit + "</span></p></div>";
   }
 
-  titreEl.textContent = p.titre;
-  descEl.textContent  = p.descriptionLongue || p.description;
-  dateEl.textContent  = p.date || "";
-
-  /* Catégorie */
-  catEl.textContent  = p.categorie;
-  catEl.className    = "text-xs font-medium px-3 py-1 rounded-full bg-azur/10 text-azur-dark";
-
-  /* Statut */
-  if (p.statut) {
-    statEl.textContent = p.statut;
-    statEl.className   = "text-xs font-medium px-3 py-1 rounded-full " + (STATUT_CLASS[p.statut] || "badge-termine");
-    statEl.style.display = "";
-  } else {
-    statEl.style.display = "none";
+  function carte(p) {
+    var avenir = p.annee >= MANDAT.annee, c = AXE[p.axe] || { texte: "text-jci", filet: "border-jci" }, prec = p.precedent && parId(p.precedent);
+    var detail = avenir
+      ? '<details class="mt-3"><summary class="cursor-pointer text-sm font-semibold text-jci underline underline-offset-4">Voir le détail</summary><div class="mt-3 space-y-3 text-sm leading-relaxed"><p>' + esc(p.descriptionLongue) + "</p>" +
+        (p.cibles ? '<p><span class="font-semibold text-encre">Public visé : </span>' + p.cibles.map(esc).join(", ") + ".</p>" : "") +
+        (prec ? '<p>Nouvelle édition. <a class="font-semibold text-jci underline underline-offset-4" href="#' + prec.id + '">Voir l\'édition ' + prec.annee + "</a></p>" : "") + "</div></details>" : "";
+    return '<article id="' + p.id + '" class="scroll-mt-24 ' + LARGEUR + '"><div class="tuile aspect-[4/3]' + (avenir ? " border-b-4 " + c.filet : "") + '">' + (avenir ? vignette(p, c) : "") +
+      '<img src="' + A(p.image) + '" alt="" loading="lazy" onerror="this.remove()"></div>' +
+      '<p class="mt-4 flex flex-wrap items-center gap-3 text-sm"><span class="font-display text-lg font-bold text-jci">' + esc(avenir ? p.date : p.annee) + "</span>" + badge(p.statut) + "</p>" +
+      '<h3 class="mt-2 font-display text-xl font-bold leading-snug text-encre">' + esc(p.titre) + "</h3>" +
+      (p.sousTitre ? '<p class="mt-1 text-encre">' + esc(p.sousTitre) + "</p>" : "") +
+      '<p class="mt-2 leading-relaxed">' + esc(p.description) + "</p>" + detail + "</article>";
   }
 
-  /* Impact */
-  if (p.impact) {
-    impEl.textContent = p.impact;
-    impBlk.classList.remove("hidden");
-  } else {
-    impBlk.classList.add("hidden");
-  }
+  var conteneur = function (liste) { return '<div class="mt-8 flex flex-wrap gap-x-8 gap-y-12">' + liste.map(carte).join("") + "</div>"; };
 
-  modal.classList.remove("modal-hidden");
-  document.body.style.overflow = "hidden";
+  var prog = PROJETS_DATA.filter(function (p) { return p.annee >= MANDAT.annee; });
+  document.querySelector("[data-programme]").innerHTML = MANDAT.axes.map(function (a) {
+    var liste = prog.filter(function (p) { return p.axe === a.id; }).sort(function (x, y) { return x.dateISO < y.dateISO ? -1 : 1; });
+    if (!liste.length) return "";
+    return '<section id="' + a.id + '" class="scroll-mt-24"><div class="border-t-4 ' + AXE[a.id].filet + ' pt-6"><h2 class="titre-section">' + esc(a.titre) + '</h2><p class="mt-3 max-w-2xl text-lg leading-relaxed">' + esc(a.description) + "</p></div>" + conteneur(liste) + "</section>";
+  }).join("");
 
-  /* Focus pour accessibilité */
-  setTimeout(function () {
-    var closeBtn = document.getElementById("modal-close");
-    if (closeBtn) closeBtn.focus();
-  }, 100);
-}
-
-function closeModal() {
-  var modal = document.getElementById("projet-modal");
-  if (!modal) return;
-  modal.classList.add("modal-hidden");
-  document.body.style.overflow = "";
-}
-
-function initModal() {
-  var closeBtn  = document.getElementById("modal-close");
-  var backdrop  = document.getElementById("modal-backdrop");
-  if (closeBtn)  closeBtn.addEventListener("click", closeModal);
-  if (backdrop)  backdrop.addEventListener("click", closeModal);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
-  });
-}
-
-/* ---------- Init générale ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  if (typeof PROJETS_DATA === "undefined") return;
-  initFilters();
-  initModal();
-  renderGrid("tous");
-});
+  document.querySelector("[data-archives]").outerHTML = '<div data-archives>' + conteneur(PROJETS_DATA.filter(function (p) { return p.annee < MANDAT.annee; })) + "</div>";
+})();
