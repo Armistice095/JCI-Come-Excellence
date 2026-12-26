@@ -87,14 +87,14 @@ function renderPresident(p) {
   const el = document.getElementById("president-card");
   if (!el || !p) return;
   const theme = escapeHtml(p.theme || p.devise);
-  const annee = p.annee || 2026;
+  const annee = p.annee || 2027;
   el.innerHTML =
     '<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-marine via-marine to-azur-dark shadow-2xl">' +
       '<div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></div>' +
       '<div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-turquoise/10 pointer-events-none" aria-hidden="true"></div>' +
       '<div class="relative grid sm:grid-cols-[280px_1fr] lg:grid-cols-[360px_1fr]">' +
         portraitImg(p.prenom, p.nom, p.photo, {
-          aspect: "aspect-[4/5] sm:aspect-auto sm:h-full",
+          aspect: "aspect-[4/5]",
           textSize: "text-5xl",
           grad: "bg-gradient-to-br from-azur to-turquoise",
           imgClass: "absolute inset-0 w-full h-full object-cover"
@@ -102,7 +102,7 @@ function renderPresident(p) {
         '<div class="relative p-8 sm:p-10 lg:p-12 flex flex-col justify-center">' +
           '<span class="inline-flex items-center gap-2 self-start bg-turquoise/20 text-turquoise text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">' +
             '<span class="w-2 h-2 rounded-full bg-turquoise inline-block animate-pulse"></span>' +
-            'Président ' + annee +
+            escapeHtml(p.role) + ' ' + annee +
           '</span>' +
           '<h2 class="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight mb-4">' + escapeHtml(p.prenom) + ' <span class="text-turquoise">' + escapeHtml(p.nom) + '</span></h2>' +
           (theme
@@ -110,7 +110,7 @@ function renderPresident(p) {
                 '<p class="text-[11px] font-semibold uppercase tracking-widest text-turquoise mb-2">Thème du mandat</p>' +
                 '<blockquote class="italic text-white/90 text-lg sm:text-xl font-heading font-medium leading-relaxed">« ' + theme + ' »</blockquote>' +
               '</div>'
-            : '')
+            : '') +
         '</div>' +
       '</div>' +
     '</div>';
@@ -194,16 +194,16 @@ function renderBureauHierarchy(list) {
   if (elCadres) {
     elCadres.innerHTML =
       tierLabel("Coordination") +
-      '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">' +
+      '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">' +
         cadres.map(function (m, i) { return memberCard(m, i * 70); }).join("") +
       '</div>';
   }
 
   const elConnector3 = document.getElementById("hierarchy-connector-3");
-  if (elConnector3) elConnector3.innerHTML = tierConnector();
+  if (elConnector3 && membres.length) elConnector3.innerHTML = tierConnector();
 
   const elMembres = document.getElementById("membres-grid");
-  if (elMembres) {
+  if (elMembres && membres.length) {
     elMembres.innerHTML =
       tierLabel("Équipe élargie") +
       '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">' +
@@ -225,7 +225,7 @@ function renderPastsGrid(list) {
   el.innerHTML = list.slice().reverse().map(function (p, i) {
     const delay = (i % 4) * 70;
     const grad = gradients[i % gradients.length];
-    const isCurrent = p.statut === "Président actuel";
+    const isCurrent = /actuel/.test(p.statut || "");
     return (
       '<div data-reveal style="transition-delay:' + delay + 'ms" ' +
            'class="group bg-white rounded-2xl border ' + (isCurrent ? 'border-turquoise/50 ring-1 ring-turquoise/20 ' : 'border-ardoise/10 ') + 'overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">' +
@@ -236,9 +236,9 @@ function renderPastsGrid(list) {
           (isCurrent ? '<span class="absolute top-3 right-3 bg-turquoise text-marine text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full">Actuel</span>' : '') +
         '</div>' +
         '<div class="p-4 sm:p-5 text-center flex flex-col min-h-[190px]">' +
-          '<span class="text-[11px] font-semibold ' + (isCurrent ? 'text-vert-dark' : 'text-azur-dark') + ' uppercase tracking-wide">' + (isCurrent ? 'Président actuel' : 'Past Président') + '</span>' +
+          '<span class="text-[11px] font-semibold ' + (isCurrent ? 'text-vert-dark' : 'text-azur-dark') + ' uppercase tracking-wide">' + (isCurrent ? p.statut : 'Past Président') + '</span>' +
           '<h3 class="font-heading text-sm sm:text-base font-bold text-marine leading-snug mt-1">' + escapeHtml(p.prenom) + '<br/>' + escapeHtml(p.nom) + '</h3>' +
-          '<p class="mt-3 text-xs leading-relaxed text-ardoise/70 bg-fondclair rounded-xl px-3 py-2 flex-1">« ' + escapeHtml(p.theme) + ' »</p>' +
+          (p.theme ? '<p class="mt-3 text-xs leading-relaxed text-ardoise/70 bg-fondclair rounded-xl px-3 py-2 flex-1">« ' + escapeHtml(p.theme) + ' »</p>' : '') +
         '</div>' +
       '</div>'
     );
